@@ -14,6 +14,7 @@ Open `index.html` in a browser: there is nothing to install.
 - Type the first half of a postcode to find the region. Only that half is sent to EDF. EDF's current tariffs are listed live.
 - The page asks EDF for live rates when opened. If it cannot reach EDF, it hides the postcode box and uses the rates saved inside `index.html`.
 - To refresh the saved rates, run `python update_rates.py`. EDF's standard rates usually change every three months.
+- Both pages link to [EDF's tariff page](https://www.edfenergy.com/gas-and-electricity#our-energy-tariffs).
 - Entries are kept only in your own browser.
 
 This is an estimate, not a bill, and is not affiliated with any energy supplier.

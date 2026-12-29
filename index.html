@@ -25,7 +25,7 @@ h1{font-size:22px;font-weight:600;line-height:1.2}.help{margin-left:auto;flex:no
 .card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 1px 2px #073b4c14,0 10px 30px #073b4c12}
 main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}main>*{margin-top:-72px}#work{position:sticky;top:20px}#work h2{font-size:22px}#work h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;margin-top:18px}#work h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--gas)}#work .e h3::before{background:var(--elec)}#work ol{list-style:none;margin:0;padding:0}#work li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}#work li span{display:block;color:var(--soft)}#work li b{font-weight:500;font-variant-numeric:tabular-nums}#work .sumup{margin-top:16px;font-weight:600;font-size:17px}
 .period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;align-items:end}
-.status{display:flex;justify-content:space-between;align-items:center;gap:20px;grid-column:1/-1}.live .status{grid-column:span 2}.status p{max-width:70ch}.status .err{margin-top:6px}.status button{flex:none}
+.status{display:flex;justify-content:space-between;align-items:center;gap:20px;grid-column:1/-1}.live .status{grid-column:span 2}.status p{max-width:70ch}.status .err{margin-top:6px}.status .more a{display:inline-flex;align-items:center;min-height:32px;font-weight:500}.status button{flex:none}
 label{display:block;font-weight:500;font-size:15px}
 input[type=number],input[type=date],input[type=text],select{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;font:inherit;font-size:17px;font-weight:400;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px}
 input:hover,select:hover{border-color:var(--soft)}input:read-only:not([type=checkbox]){background:#eef3f5;color:var(--soft);border-style:dashed;cursor:not-allowed}select:disabled{opacity:.55;cursor:not-allowed}.check:has(:disabled){color:var(--soft);opacity:.7}.lock{margin-top:10px;font-size:14px;color:var(--soft)}
@@ -68,7 +68,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--soft);fo
 <label>Region<select id="region"></select></label>
 <label>Tariff<select id="tariff"></select></label>
 <label id="payBox">How you pay<select id="pay"><option value="D">Direct Debit</option><option value="N">On receipt of bill</option></select></label>
-<div class="status"><div><p id="pcMsg" role="status" hidden></p><p id="status" role="status"></p><p class="err" id="warn" role="alert" hidden></p></div><button id="clear" type="button">Clear readings</button></div>
+<div class="status"><div><p id="pcMsg" role="status" hidden></p><p id="status" role="status"></p><p class="more"><a href="https://www.edfenergy.com/gas-and-electricity#our-energy-tariffs" target="_blank" rel="noopener">See EDF's tariffs on edfenergy.com</a></p><p class="err" id="warn" role="alert" hidden></p></div><button id="clear" type="button">Clear readings</button></div>
 </div>
 <section class="card" id="trend" aria-labelledby="trendHead" hidden><h2 id="trendHead"></h2><div id="trendBody"></div></section>
 <div class="fuels" id="fuels"></div>
