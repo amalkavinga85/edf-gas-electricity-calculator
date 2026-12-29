@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gas and electricity calculator</title>
-<meta name="claude:search" content="A UK home energy bill calculator. Type gas and electricity meter readings, or units used, with the number of days, and it shows the cost of each fuel and the total. Gas is for metric (m³) meters. Unit rates and standing charges fill in from EDF's published tariffs by region, date and payment method, or can be typed. Blue total panel with two meter-style panels.">
+<meta name="claude:search" content="A UK home energy bill calculator. Type gas and electricity meter readings, or units used, with the last and current bill dates, and it shows the cost of each fuel and the total. Gas is for metric (m³) meters. Unit rates and standing charges fill in from EDF's published tariffs by region, date and payment method, or can be typed. Blue total panel with two meter-style panels.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
 <style>
@@ -48,8 +48,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft)}fo
 <main class="in">
 <div class="period" id="period">
 <label>I want to enter<select id="mode"><option value="read">Meter readings</option><option value="units">Units used</option></select></label>
-<label>Days in the bill<input type="number" id="days" min="0" step="1" inputmode="numeric"></label>
-<label>Last day of the bill<input type="date" id="end"></label>
+<label>Last bill date<input type="date" id="start"></label>
+<label>Current bill date<input type="date" id="end"></label>
 <label id="pcBox" hidden>Postcode, first half<input type="text" id="postcode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. M1"></label>
 <label>Region<select id="region"></select></label>
 <label>Tariff<select id="tariff"></select></label>
@@ -60,6 +60,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft)}fo
 </main>
 <footer><div class="in">
 <p id="sample">The readings shown at first are examples. Type over them with your own; they are remembered in this browser.</p>
+<p>Use the dates the two readings were taken. The days are counted from the last bill date up to the current one, so 1 to 31 December is 30 days.</p>
 <p>Read only the black digits, not the red ones or anything after the decimal point.</p>
 <p>Only the first half of a postcode is sent to EDF, to find your region. Rates come from <a href="https://www.edfenergy.com/energywise/edfs-open-tariff-apis">EDF's open tariff data</a> and include any VAT. They are for a single-rate meter, not Economy 7, electric car or prepayment tariffs. If you joined a fixed tariff that is not listed, choose "I'll type my rates" and copy them from your bill. UK averages are <a href="https://ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges">Ofgem price cap figures</a> for Direct Debit.</p>
 <p>Gas is worked out for a metric meter: m³ × 1.02264 × calorific value ÷ 3.6 = kWh. One electricity unit is 1 kWh. This is an estimate, not a bill, and this page is not made by EDF.</p>
@@ -92,6 +93,8 @@ const isoDay=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).pa
 const addDays=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const addMonths=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,10)};
 const say=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const billDays=()=>Math.round((Date.parse($('end').value)-Date.parse($('start').value))/864e5); // NaN if a date is missing
+const dateError=()=>{const n=billDays();return !(n===n)?'Enter both bill dates.':n<1?'The current bill date must be after the last bill date.':n>1100?'These bill dates are more than three years apart. Check the years.':''};
 const live={};let failed='';
 const rowsFor=()=>{const t=$('tariff').value,r=$('region').value;return r=='avg'?AVG:live[t+r]||EDF.rates[t]?.[r]};
 const at=(list,date,pay)=>list.find(([a,b,,p])=>a<=date&&(!b||date<b)&&(!p||p==pay));
@@ -106,7 +109,7 @@ function fill(){
     if(!$('status').textContent)warn='EDF could not be reached for these rates. Type them from your bill, or try again later.';
   }
   else{
-    const data=rowsFor(),first=addDays(date,1-Math.max(1,num('days'))),found=[];let change='',missing=false;
+    const data=rowsFor(),first=dateError()?date:addDays($('start').value,1),found=[];let change='',missing=false;
     for(const [f] of FUELS)['Rate','Stand'].forEach((k,i)=>{
       const row=at(data[f][i],date,pay),old=at(data[f][i],first,pay);
       $(f+k).value=row?row[2]:'';
@@ -120,6 +123,7 @@ function fill(){
     else if(change)warn=`These rates started on ${say(change)}, part-way through this bill. For an exact cost, work out the days before and after separately.`;
     else if((avg||/VARIABLE|TRACKER/.test($('tariff').value))&&date>=addMonths(since,3))warn=`These rates are from ${say(since)} and have probably changed since. Check them against your bill.`;
   }
+  warn=dateError()||warn;
   $('warn').textContent=warn;$('warn').hidden=!warn;
 }
 const ukDay=s=>s?new Date(Date.parse(s)+36e5).toISOString().slice(0,10):null; // rates change at UK midnight: 23:00Z or 00:00Z
@@ -187,13 +191,15 @@ function fuel(f,unit){
     else units=Math.max(0,b-a);
   }
   if(!err&&($(f+'Rate').value===''||$(f+'Stand').value===''))err='Enter the unit rate and standing charge.';
+  const badDates=!!dateError();
   const kwh=f=='gas'?units*1.02264*num('gasCv')/3.6:units;
-  const days=num('days'),energy=p2(kwh*num(f+'Rate')/100),stand=p2(days*num(f+'Stand')/100);
+  const days=badDates?0:billDays(),energy=p2(kwh*num(f+'Rate')/100),stand=p2(days*num(f+'Stand')/100);
   const vat=$(f+'Vat').checked?p2((energy+stand)*.05):0,total=p2(energy+stand+vat);
   $(f+'Err').textContent=err;$(f+'Err').hidden=!err;
+  err=err||badDates; // the date message is shown once, beside the dates
   const rows=[['Units used',n1(units)+' '+unit]];
   if(f=='gas')rows.push(['Energy',n1(kwh)+' kWh']);
-  rows.push(['Energy cost',gbp(energy)],[`Standing charge, ${n1(days)} days`,gbp(stand)]);
+  rows.push(['Energy cost',gbp(energy)],[`Standing charge, ${days} day${days==1?'':'s'}`,gbp(stand)]);
   if(vat)rows.push(['VAT at 5%',gbp(vat)]);
   rows.push(['Total',gbp(total)]);
   $(f+'Out').innerHTML=err?'':rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
@@ -208,26 +214,31 @@ function calc(){
   $('sumGas').textContent='Gas '+(g===null?'–':gbp(g));$('sumElec').textContent='Electricity '+(e===null?'–':gbp(e));
   $('barGas').style.width=(t?(g||0)/t*100:0)+'%';$('barElec').style.width=(t?(e||0)/t*100:0)+'%';
 }
-const save=()=>{try{const s=get();delete s.end;delete s.postcode;localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+let datesSet=false; // until the person picks dates, they follow today and are not saved
+const state=()=>{const s=get();delete s.postcode;if(!datesSet){delete s.start;delete s.end}return s};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 document.addEventListener('input',e=>{
   if(/(Rate|Stand|Vat)$/.test(e.target.id))$('tariff').value='own';
-  if(/^(days|end|region|tariff|pay)$|(Rate|Stand|Vat)$/.test(e.target.id))fill();
+  if(/^(start|end|region|tariff|pay)$|(Rate|Stand|Vat)$/.test(e.target.id))fill();
+  if(/^(start|end)$/.test(e.target.id))datesSet=true;
   if(e.target.id=='postcode')return postcode();
   if(e.target.id=='region'){clearTimeout(pcTimer);pcTurn++;$('postcode').value='';pcSay('')}
   if(/^(region|tariff)$/.test(e.target.id))refresh();
   calc();save();
 });
 $('clear').onclick=()=>{for(const [f] of FUELS)for(const k of ['Prev','Curr','Units'])$(f+k).value='';calc();save();$(($('mode').value=='read'?'gasPrev':'gasUnits')).focus()};
-put({days:30,mode:'read',end:isoDay(new Date()),region:'avg',tariff:SVT,pay:'D',gasPrev:1000,gasCurr:1102,gasUnits:102,elecPrev:5000,elecCurr:5220,elecUnits:220,gasCv:39.5});
+put({mode:'read',start:addDays(isoDay(new Date()),-30),end:isoDay(new Date()),region:'avg',tariff:SVT,pay:'D',gasPrev:1000,gasCurr:1102,gasUnits:102,elecPrev:5000,elecCurr:5220,elecUnits:220,gasCv:39.5});
 const restore=s=>{
   if(!s||!s.mode)return;
   addTariff(s.tariff,s.tariffName||s.tariff); // chosen from EDF's live list last time
   put(s);
+  if(s.start&&s.end)datesSet=true;
+  else if(+s.days>0&&+s.days<=1100)$('start').value=addDays($('end').value,-Math.round(s.days)); // saved before there were two dates
   if(s.preset=='own')$('tariff').value='own'; // saved by the first version of this page
   if(!$('tariff').value)$('tariff').value='own'; // a tariff no longer listed: keep its rates
 };
 try{restore(JSON.parse(localStorage.getItem(KEY)))}catch{}
-window.claude?.hot?.snapshot?.(get);
+window.claude?.hot?.snapshot?.(state);
 const start=s=>{restore(s);fill();calc();refresh();loadTariffs()};
 fill();calc();
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
