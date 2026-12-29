@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Gas and electricity calculator</title>
+<meta name="claude:search" content="A UK home energy bill calculator. Type gas and electricity meter readings, or units used, with the number of days, and it shows the cost of each fuel and the total. Gas is for metric (m³) meters. Unit rates, standing charges and VAT can be edited. Blue total panel with two meter-style panels.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1020);--ink:light-dark(#10131f,#eef0f8);--soft:light-dark(#555b6e,#a9b0c6);--line:light-dark(#c9cddb,#3a415c);--field:light-dark(#fff,#171d33);--blue:#1a3fc4;--yellow:#ffd21f;--err:light-dark(#b3141c,#ff9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.reg{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.in{max-width:1080px;margin:auto;padding:0 max(16px,4vw)}
+header{background:var(--blue);color:#fff;padding:32px 0}
+header .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;align-items:end}
+h1{font-size:clamp(32px,4.5vw,44px)}
+.big{font-size:clamp(56px,10vw,104px);font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;display:flex;height:14px;background:#0f2a8c}.bar i{background:#fff}.bar i+i{background:var(--yellow)}
+.split{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;margin:0}
+.period{display:flex;flex-wrap:wrap;gap:20px;padding:24px 0;align-items:end}
+.period label{flex:1 1 200px}
+label{display:block;font-weight:500}
+input[type=number],select{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;font:inherit;font-size:17px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px}
+:focus-visible{outline:3px solid light-dark(#1a3fc4,#ffd21f);outline-offset:2px}
+.fuels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-bottom:32px}
+h2{font-size:28px;padding:12px 14px;border-radius:6px;display:flex;justify-content:space-between}
+#gas h2{background:var(--blue);color:#fff}#elec h2{background:var(--yellow);color:#10131f}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;align-items:end}
+.two input.reg{font-size:28px;height:60px;letter-spacing:.06em;background:#10131f;color:#fff;border-color:#10131f}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-weight:400}.check input{width:20px;height:20px;flex:none;accent-color:var(--blue)}
+[hidden]{display:none!important}
+dl{margin:16px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}dl div:last-child{font-weight:600;border-top:2px solid var(--ink)}dl div:last-child dt{color:var(--ink)}
+.err{color:var(--err);font-weight:500;margin:12px 0 0}
+button{font:inherit;font-weight:600;height:48px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft)}footer p{max-width:70ch;margin:0 0 10px}a{color:inherit}
+@media(max-width:640px){.fuels,header .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Gas and electricity calculator</h1>
+<div class="big" id="total" aria-live="polite">£0.00</div>
+<div class="bar" aria-hidden="true"><i id="barGas"></i><i id="barElec"></i></div>
+<p class="split"><span id="sumGas"></span><span id="sumElec"></span></p>
+</div></header>
+<main class="in">
+<div class="period">
+<label>Days in the bill<input type="number" id="days" min="0" step="1" inputmode="numeric"></label>
+<label>I want to enter<select id="mode"><option value="read">Meter readings</option><option value="units">Units used</option></select></label>
+<label>Rates (UK average)<select id="preset"><option value="q4">Oct–Dec 2026 cap</option><option value="q1">Jan–Mar 2027 cap</option><option value="own">My own tariff</option></select></label>
+<button id="clear" type="button">Clear readings</button>
+</div>
+<div class="fuels" id="fuels"></div>
+</main>
+<footer><div class="in">
+<p id="sample">The readings shown at first are examples. Type over them with your own; they are remembered in this browser.</p>
+<p>Read only the black digits, not the red ones or anything after the decimal point. If a bill runs across 1 January, work out each part separately, because the rates change that day.</p>
+<p>The average rates are <a href="https://ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges">Ofgem price cap figures</a> for Direct Debit. Yours vary by region and tariff, so copy them from your EDF bill for an exact result. They include 5% VAT on gas; electricity has no VAT from 1 October 2026 to 30 June 2027.</p>
+<p>Gas is worked out for a metric meter: m³ × 1.02264 × calorific value ÷ 3.6 = kWh. One electricity unit is 1 kWh. This is an estimate, not a bill.</p>
+</div></footer>
+<script>
+{
+const RATES={q4:{gas:[7.97,29.68],elec:[26.32,54.83]},q1:{gas:[10.96,29.65],elec:[32.69,54.77]}};
+const FUELS=[['gas','Gas','m³'],['elec','Electricity','kWh']];
+const $=i=>document.getElementById(i);
+$('fuels').innerHTML=FUELS.map(([f,name,unit])=>`<section id="${f}"><h2><span>${name}</span><span id="${f}Head"></span></h2>
+<div class="two" data-show="read"><label>Previous reading<input class="reg" type="number" id="${f}Prev" min="0" step="1" inputmode="numeric"></label><label>Current reading<input class="reg" type="number" id="${f}Curr" min="0" step="1" inputmode="numeric"></label></div>
+<div class="two" data-show="units"><label>Units used (${unit})<input class="reg" type="number" id="${f}Units" min="0" step="any" inputmode="decimal"></label></div>
+<p class="err" id="${f}Err" role="alert" hidden></p>
+<div class="two"><label>Unit rate (p per kWh)<input type="number" id="${f}Rate" min="0" step="any" inputmode="decimal"></label><label>Standing charge (p per day)<input type="number" id="${f}Stand" min="0" step="any" inputmode="decimal"></label>${f=='gas'?'<label>Calorific value<input type="number" id="gasCv" min="0" step="any" inputmode="decimal"></label>':''}</div>
+<label class="check"><input type="checkbox" id="${f}Vat">My rates exclude VAT, so add 5%</label>
+<dl id="${f}Out"></dl></section>`).join('');
+const inputs=[...document.querySelectorAll('input,select')];
+const KEY='energy-calc-v1';
+const get=()=>Object.fromEntries(inputs.map(e=>[e.id,e.type=='checkbox'?e.checked:e.value]));
+const put=s=>inputs.forEach(e=>{if(s&&e.id in s){if(e.type=='checkbox')e.checked=!!s[e.id];else e.value=s[e.id]}});
+const usePreset=()=>{const r=RATES[$('preset').value];if(r)for(const [f] of FUELS){$(f+'Rate').value=r[f][0];$(f+'Stand').value=r[f][1];$(f+'Vat').checked=false}};
+const num=i=>{const n=parseFloat($(i).value);return n>=0?n:0};
+const p2=x=>Math.round((x+1e-9)*100)/100;
+const gbp=x=>'£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const n1=x=>x.toLocaleString('en-GB',{maximumFractionDigits:1});
+function fuel(f,unit){
+  let units=num(f+'Units'),err='';
+  if($('mode').value=='read'){
+    const a=$(f+'Prev').value,b=$(f+'Curr').value;units=0;
+    if((a==='')!==(b===''))err='Enter both readings.';
+    else if(+b<+a)err='The current reading is lower than the previous one. If the meter has gone past its highest number, choose "Units used" instead.';
+    else units=Math.max(0,b-a);
+  }
+  const kwh=f=='gas'?units*1.02264*num('gasCv')/3.6:units;
+  const days=num('days'),energy=p2(kwh*num(f+'Rate')/100),stand=p2(days*num(f+'Stand')/100);
+  const vat=$(f+'Vat').checked?p2((energy+stand)*.05):0,total=p2(energy+stand+vat);
+  $(f+'Err').textContent=err;$(f+'Err').hidden=!err;
+  const rows=[['Units used',n1(units)+' '+unit]];
+  if(f=='gas')rows.push(['Energy',n1(kwh)+' kWh']);
+  rows.push(['Energy cost',gbp(energy)],[`Standing charge, ${n1(days)} days`,gbp(stand)]);
+  if(vat)rows.push(['VAT at 5%',gbp(vat)]);
+  rows.push(['Total',gbp(total)]);
+  $(f+'Out').innerHTML=err?'':rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+  $(f+'Head').textContent=err?'':gbp(total);
+  return err?null:total;
+}
+function calc(){
+  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=e.dataset.show!=$('mode').value);
+  const g=fuel('gas','m³'),e=fuel('elec','kWh'),t=p2((g||0)+(e||0)),bad=g===null||e===null;
+  $('total').textContent=bad?'Check readings':gbp(t);
+  $('total').style.fontSize=bad?'40px':'';
+  $('sumGas').textContent='Gas '+(g===null?'–':gbp(g));$('sumElec').textContent='Electricity '+(e===null?'–':gbp(e));
+  $('barGas').style.width=(t?(g||0)/t*100:0)+'%';$('barElec').style.width=(t?(e||0)/t*100:0)+'%';
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(get()))}catch{}};
+document.addEventListener('input',e=>{
+  if(e.target.id=='preset')usePreset();
+  else if(/(Rate|Stand|Vat)$/.test(e.target.id))$('preset').value='own';
+  calc();save();
+});
+$('clear').onclick=()=>{for(const [f] of FUELS)for(const k of ['Prev','Curr','Units'])$(f+k).value='';calc();save();$(($('mode').value=='read'?'gasPrev':'gasUnits')).focus()};
+put({days:30,mode:'read',preset:'q4',gasPrev:1000,gasCurr:1102,gasUnits:102,elecPrev:5000,elecCurr:5220,elecUnits:220,gasCv:39.5});
+usePreset();
+try{put(JSON.parse(localStorage.getItem(KEY)))}catch{}
+window.claude?.hot?.snapshot?.(get);
+const start=s=>{if(s&&s.mode)put(s);calc()};
+calc();
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
