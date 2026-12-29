@@ -7,7 +7,8 @@ Open `index.html` in a browser: there is nothing to install.
 - Enter meter readings or units used, and the number of days.
 - Gas is for metric (m³) meters: m³ × 1.02264 × calorific value ÷ 3.6 = kWh.
 - Unit rates and standing charges fill in from EDF's open tariff data by region, tariff, payment method and date. They can also be typed.
-- The page asks EDF for live rates when opened. If it cannot reach EDF, it uses the rates saved inside `index.html`.
+- Type the first half of a postcode to find the region. Only that half is sent to EDF. EDF's current tariffs are listed live.
+- The page asks EDF for live rates when opened. If it cannot reach EDF, it hides the postcode box and uses the rates saved inside `index.html`.
 - To refresh the saved rates, run `python update_rates.py`. EDF's standard rates usually change every three months.
 - Entries are kept only in your own browser.
 
