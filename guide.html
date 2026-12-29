@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>How to use the calculator</title>
+<meta name="claude:search" content="An illustrated step-by-step guide to a UK gas and electricity bill calculator. Shows how to read a metric gas meter and an electricity meter, what to look for on a bill, which boxes to fill in and how to read the result, with drawings and numbered pictures of the app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f9fb;--card:#fff;--ink:#073b4c;--soft:#456673;--line:#d5e4ea;--gas:#ef476f;--elec:#ffd166;--mint:#06d6a0;--blue:#118ab2}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+a{color:#0d6f90}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.in{max-width:1120px;margin:auto;padding:0 max(16px,4vw)}
+header{background:var(--ink);color:#fff;padding:24px 0 48px}
+header a.back{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1.05;margin-top:16px}
+header p{color:#c5dbe3;max-width:60ch;margin-top:12px;font-size:18px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px 56px;padding:48px 0;border-bottom:1px solid var(--line);align-items:start}
+h2{font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15;margin-bottom:12px}
+.step p+p,.step ol+p,.step p+ol{margin-top:12px}
+ol.n{list-style:none;padding:0;counter-reset:n}ol.n li{counter-increment:n;position:relative;padding:0 0 14px 44px}
+ol.n li::before{content:counter(n);position:absolute;left:0;top:-1px}
+ol.n li::before,.b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;font-size:16px;line-height:1}
+figure img,figure svg{display:block;width:100%;height:auto;border-radius:20px}
+figure img{border:1px solid var(--line)}
+figure+figure{margin-top:20px}
+figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.tip{background:#e4faf4;border-radius:16px;padding:14px 18px;margin-top:16px}
+.bill{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.bill h3{font-size:20px;font-weight:600}.bill div{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.bill h3+div{margin-top:12px}
+.bill div>span:nth-child(2){color:var(--soft)}.bill b{margin-left:auto;font-weight:600;text-align:right}.bill .b{flex:none}
+.sum{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin-top:16px}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;padding:12px 0 8px}.help h3{font-size:19px;font-weight:600;margin-bottom:4px}
+.end{padding:48px 0 64px}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--mint);color:var(--ink);font-weight:600;text-decoration:none;margin-top:32px}.go:hover{background:#05c090}
+@media(max-width:820px){.step,.help{grid-template-columns:minmax(0,1fr)}.step{padding:36px 0}figure{max-width:440px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="back" href="index.html">← Back to the calculator</a>
+<h1>How to use the calculator</h1>
+<p>Five steps, about five minutes. You need your gas and electricity meters and your last EDF bill. The pictures follow one example all the way to its total.</p>
+</div></header>
+<main class="in">
+
+<section class="step"><div>
+<h2>1. Read both meters</h2>
+<p><strong>Gas:</strong> write down the black digits from left to right. Leave out the red digits, or anything after a decimal point.</p>
+<p><strong>Electricity:</strong> write down the number shown with kWh, and leave out anything after the decimal point. If the screen is blank or shows something else, press the button on the meter until kWh appears.</p>
+<p>You can leave off zeros at the front, so 01102 is 1102.</p>
+<p class="tip">Check that your gas meter says <strong>m³</strong>. If it says ft³, see "My gas meter says ft³" below.</p>
+</div><div>
+<figure><svg viewBox="0 0 440 300" role="img" aria-label="Gas meter showing five black digits, 01102, to write down, and three red digits to ignore">
+<rect width="440" height="300" fill="#fdecf0"/><path d="M118 0h34v52h-34zM288 0h34v52h-34z" fill="#8ea6b0"/><path d="M118 0h12v52h-12zM288 0h12v52h-12z" fill="#b6c7ce"/>
+<rect x="50" y="44" width="340" height="176" rx="26" fill="#7f99a4"/><rect x="50" y="38" width="340" height="174" rx="26" fill="#dbe5e9"/>
+<rect x="76" y="80" width="288" height="66" rx="8" fill="#073b4c"/>
+<g font-family="Outfit,sans-serif" font-size="34" font-weight="600" text-anchor="middle" fill="#fff"><g id="gd"></g></g>
+<text x="220" y="196" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" font-weight="600" fill="#073b4c">m³</text>
+<path d="M84 156v10h166v-10" fill="none" stroke="#06a57c" stroke-width="4"/><path d="M262 156v10h94v-10" fill="none" stroke="#b3173f" stroke-width="4"/>
+<path d="M120 168v68M309 168v68" stroke="#073b4c" stroke-width="2"/>
+<g font-family="Outfit,sans-serif" font-size="19" font-weight="600" text-anchor="middle"><text x="130" y="260" fill="#046249">Write these down:</text><text x="130" y="284" fill="#046249">1102</text><text x="316" y="260" fill="#b3173f">Ignore the</text><text x="316" y="284" fill="#b3173f">red digits</text></g>
+</svg><figcaption>A metric gas meter. The reading is 1102.</figcaption></figure>
+<figure><svg viewBox="0 0 440 270" role="img" aria-label="Electricity meter screen showing 05220.6 kWh, of which 5220 is written down">
+<rect width="440" height="270" fill="#fff3d6"/><rect x="100" y="24" width="240" height="196" rx="22" fill="#a9bbc3"/><rect x="100" y="18" width="240" height="194" rx="22" fill="#fff"/>
+<rect x="122" y="42" width="196" height="76" rx="8" fill="#cfe0cf"/><g font-family="Outfit,sans-serif" fill="#073b4c"><text x="134" y="94" font-size="40" font-weight="600" letter-spacing="2">05220<tspan fill="#7c948c">.6</tspan></text><text x="306" y="111" text-anchor="end" font-size="16" font-weight="600">kWh</text></g>
+<circle cx="220" cy="160" r="19" fill="#118ab2"/><circle cx="220" cy="157" r="19" fill="#3aa9cf"/>
+<text x="220" y="250" text-anchor="middle" font-family="Outfit,sans-serif" font-size="19" font-weight="600" fill="#046249">Write down 5220</text>
+</svg><figcaption>A digital electricity meter. Yours may look different.</figcaption></figure>
+</div></section>
+
+<section class="step"><div>
+<h2>2. Find four things on your last bill</h2>
+<ol class="n"><li><strong>Bill or reading date.</strong> The date the last readings were taken is best.</li><li><strong>Last readings.</strong> One for gas and one for electricity. These are your "previous" readings.</li><li><strong>Tariff name.</strong> For example, Standard Variable.</li><li><strong>How you pay.</strong> Direct Debit, or when the bill arrives.</li></ol>
+<p class="tip">If a reading is marked as estimated, EDF guessed it. Your result may then differ from your next bill.</p>
+</div><figure><div class="bill"><h3>Your last energy bill</h3>
+<div><span class="b">1</span><span>Reading date</span><b>1 December 2026</b></div>
+<div><span class="b">2</span><span>Gas reading</span><b>1000</b></div>
+<div><span class="b">2</span><span>Electricity reading</span><b>5000</b></div>
+<div><span class="b">3</span><span>Tariff</span><b>Standard Variable</b></div>
+<div><span class="b">4</span><span>Payment</span><b>Direct Debit</b></div></div>
+<figcaption>A made-up example. A real bill is laid out differently, but has the same details.</figcaption></figure></section>
+
+<section class="step"><div>
+<h2>3. Fill in the top box</h2>
+<ol class="n"><li><strong>Last bill date.</strong> Use the date from your bill.</li><li><strong>Current bill date.</strong> Use the day you read your meters.</li><li><strong>Postcode, first half.</strong> Type M1 or SW1A, for example, and your region is chosen for you. If you don't see this box, choose your region from the list.</li><li><strong>Tariff.</strong> Pick the name on your bill.</li><li><strong>How you pay.</strong> This changes the price.</li></ol>
+<p>The unit rates and standing charges now fill in by themselves. They stay locked, so you can't change them by accident.</p>
+</div><figure><img src="images/guide-details.png" width="800" alt="The top box of the calculator filled in, with numbers 1 to 5 beside the dates, postcode, tariff and payment boxes"><figcaption>The example: a London home, 1 to 31 December 2026.</figcaption></figure></section>
+
+<section class="step"><div>
+<h2>4. Type your readings</h2>
+<ol class="n"><li><strong>Previous reading.</strong> The one from your last bill.</li><li><strong>Current reading.</strong> The one you just took from the meter.</li></ol>
+<p>Do the same in the Electricity card. The cost of each fuel appears at the top of its card as you type.</p>
+<p class="tip">If you already know how many units you used, set "I want to enter" to <strong>Units used</strong> and type that instead.</p>
+</div><figure><img src="images/guide-gas.png" width="800" alt="The gas card with previous reading 1000 marked 1 and current reading 1102 marked 2, and a gas total of £102.29"><figcaption>The gas card: 1102 − 1000 = 102 units used.</figcaption></figure></section>
+
+<section class="step"><div>
+<h2>5. See your bill</h2>
+<p>The large number at the top of the page is your estimated bill, with the gas and electricity amounts below it.</p>
+<p class="sum">£102.29 gas + £71.38 electricity = £173.67</p>
+<p>VAT is already in that total. Gas has 5% VAT, which is £4.87 here. Electricity has none from 1 October 2026 to 30 June 2027.</p>
+<p>"How it is worked out" shows every sum, so you can check it against your EDF bill. It is beside the cards on a computer and below them on a phone.</p>
+<p>The coloured notice tells you if prices are going up or down, and what the same usage would cost at the new prices.</p>
+</div><div><figure><img src="images/guide-total.png" width="800" alt="The top of the calculator showing an estimated bill of £173.67 including £4.87 VAT, gas £102.29 and electricity £71.38"></figure><figure><img src="images/guide-working.png" width="800" alt="The How it is worked out panel listing each gas sum, with a gas total of £102.29, of which £4.87 is VAT"><figcaption>The sums for gas. Electricity follows below it in the app.</figcaption></figure></div></section>
+
+<section class="step" style="display:block;border:0;padding-bottom:0"><h2>If something doesn't fit</h2>
+<div class="help">
+<div><h3>My tariff isn't listed</h3><p>Set Tariff to "I'll type my rates". The rate boxes unlock, and you can copy the four rates from your bill. If your bill lists them without VAT, open the VAT section in each card and tick the box to add it.</p></div>
+<div><h3>My gas meter says ft³</h3><p>Set "I want to enter" to Units used. Take the previous reading from the current one, multiply by 2.83, and type the answer in the gas box. Type your electricity units used as well.</p></div>
+<div><h3>Prices changed during my bill</h3><p>The app tells you the date. Work out the days before and after it separately, then add the two totals. You need a reading from around that date.</p></div>
+<div><h3>It says "Check entries"</h3><p>Look for the red message. Usually the current reading is lower than the previous one, or the dates are the wrong way round.</p></div>
+<div><h3>My real bill is slightly different</h3><p>Open "Calorific value and VAT" in the gas card and type the calorific value printed on your bill. It changes a little from bill to bill.</p></div>
+<div><h3>I have Economy 7 or a prepayment meter</h3><p>The app doesn't cover these. It works for a normal meter with one electricity rate.</p></div>
+</div></section>
+<div class="end"><p>This is an estimate, not a bill, and it is not made by EDF. Your readings stay in your own browser.</p><a class="go" href="index.html">Open the calculator</a></div>
+</main>
+<script>
+{
+// The digit wheels on the gas meter: five black, then three red
+document.getElementById('gd').innerHTML=[...'01102473'].map((d,i)=>{const x=84+i*34+(i>4?8:0);return `<rect x="${x}" y="88" width="30" height="50" rx="4" fill="${i>4?'#d92f58':'#1d5366'}"/><text x="${x+15}" y="125">${d}</text>`}).join('');
+}
+</script>
+</body>
+</html>

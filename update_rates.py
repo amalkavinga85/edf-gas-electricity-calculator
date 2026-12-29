@@ -33,7 +33,8 @@ def rows(job):
     group, letter = ("gas", "G") if fuel == "gas" else ("electricity", "E")
     data = get(f"{API}{code}/{group}-tariffs/{letter}-1R-{code}-{region}/{kind}/?page_size=100")
     out = [[day(r["valid_from"]), day(r["valid_to"]), round(r["value_inc_vat"], 3),
-            {"DIRECT_DEBIT": "D", "NON_DIRECT_DEBIT": "N"}.get(r["payment_method"], "")] for r in data["results"]]
+            {"DIRECT_DEBIT": "D", "NON_DIRECT_DEBIT": "N"}.get(r["payment_method"], ""),
+            round((r["value_inc_vat"] / r["value_exc_vat"] - 1) * 100) if r["value_exc_vat"] else 0] for r in data["results"]]
     return [r for r in out if not r[1] or r[1] > SINCE]
 
 
