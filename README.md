@@ -6,7 +6,9 @@ Open `index.html` in a browser: there is nothing to install.
 
 - Enter meter readings or units used, and the number of days.
 - Gas is for metric (m³) meters: m³ × 1.02264 × calorific value ÷ 3.6 = kWh.
-- Unit rates, standing charges and VAT can be edited. The built-in rates are Ofgem price cap averages for Direct Debit, October 2026 to March 2027.
+- Unit rates and standing charges fill in from EDF's open tariff data by region, tariff, payment method and date. They can also be typed.
+- The page asks EDF for live rates when opened. If it cannot reach EDF, it uses the rates saved inside `index.html`.
+- To refresh the saved rates, run `python update_rates.py`. EDF's standard rates usually change every three months.
 - Entries are kept only in your own browser.
 
 This is an estimate, not a bill, and is not affiliated with any energy supplier.
