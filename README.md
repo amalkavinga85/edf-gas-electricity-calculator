@@ -5,6 +5,7 @@ Estimates a UK home energy bill from gas and electricity meter readings.
 Open `index.html` in a browser: there is nothing to install.
 
 - Enter meter readings or units used, and the last and current bill dates. The days are counted for you.
+- A side panel shows each formula with your numbers filled in.
 - Gas is for metric (m³) meters: m³ × 1.02264 × calorific value ÷ 3.6 = kWh.
 - Unit rates and standing charges fill in from EDF's open tariff data by region, tariff, payment method and date. They can also be typed.
 - Type the first half of a postcode to find the region. Only that half is sent to EDF. EDF's current tariffs are listed live.
